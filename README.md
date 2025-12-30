@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shopify Admin Panel
 
-## Getting Started
+Panel admin completo per Shopify con UI ispirata a Medusa. **Nessuna connessione a Medusa** - il progetto comunica **SOLO** con Shopify Admin API.
 
-First, run the development server:
+## Caratteristiche
+
+- ✅ UI ispirata al panel admin di Medusa
+- ✅ Backend **esclusivamente** Shopify Admin API (nessuna connessione Medusa)
+- ✅ Next.js 16 con App Router
+- ✅ TypeScript
+- ✅ Tailwind CSS
+- ✅ React Query per data fetching
+- ✅ Componenti UI basati su Radix UI
+
+## Setup
+
+### 1. Installazione dipendenze
+
+```bash
+npm install
+```
+
+### 2. Configurazione variabili ambiente
+
+Crea un file `.env.local` nella root del progetto con le credenziali Shopify:
+
+```env
+# Shopify Configuration
+SHOPIFY_STORE_URL=your-store.myshopify.com
+SHOPIFY_ADMIN_TOKEN=your-admin-api-token
+SHOPIFY_STOREFRONT_TOKEN=your-storefront-api-token
+SHOPIFY_API_KEY=your-api-key
+
+# Storefront URL (per link di checkout/pagamento)
+NEXT_PUBLIC_SHOPIFY_STOREFRONT_URL=https://your-store.myshopify.com
+
+# Base path (se necessario)
+NEXT_PUBLIC_BASE_PATH=/
+```
+
+### 3. Avvio server di sviluppo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apri [http://localhost:3000](http://localhost:3000) nel browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Struttura del Progetto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+medusa-shopify-admin/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── (dashboard)/        # Route dashboard
+│   │   │   ├── home/           # Dashboard home
+│   │   │   ├── products/       # Gestione prodotti
+│   │   │   ├── orders/         # Gestione ordini
+│   │   │   └── customers/      # Gestione clienti
+│   │   └── api/                # API routes
+│   │       └── shopify/        # Proxy API Shopify
+│   ├── components/             # Componenti React
+│   │   ├── layout/             # Componenti layout
+│   │   └── ui/                 # Componenti UI base
+│   ├── lib/                    # Utilities
+│   │   ├── adapters/           # Adapter Shopify → Medusa
+│   │   └── shopify-client.ts   # Client Shopify API
+│   └── types/                  # TypeScript types
+└── package.json
+```
 
-## Learn More
+## API Routes
 
-To learn more about Next.js, take a look at the following resources:
+Tutte le chiamate a Shopify passano attraverso le API routes Next.js:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/api/shopify/products` - Gestione prodotti
+- `/api/shopify/orders` - Gestione ordini
+- `/api/shopify/customers` - Gestione clienti
+- `/api/shopify/collections` - Gestione collezioni
+- `/api/shopify/analytics` - Analytics e metriche
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adapter
 
-## Deploy on Vercel
+Il progetto include adapter che convertono i dati Shopify al formato UI-compatibile, permettendo all'UI di funzionare con il backend Shopify.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Note Importanti
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Nessuna connessione a Medusa**: Il progetto funziona **completamente** senza backend Medusa
+- **Solo Shopify**: Tutte le API calls vanno **esclusivamente** a Shopify Admin API
+- Tutte le chiamate API sono proxy attraverso Next.js per sicurezza
+- L'UI mantiene lo stesso look & feel del panel admin di Medusa ma comunica solo con Shopify
